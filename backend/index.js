@@ -14,7 +14,6 @@ app.use(express.urlencoded({
 mongoose.connect(process.env.MONGODB_URL)
     .then(()=>{
         console.log("DB connected")
-
     })
     .catch((err)=>{
         console.log(err)
@@ -25,4 +24,8 @@ app.get("/",(req,res)=>{
 })
 app.use("/api/auth",authRoutes)
 app.use("/api/product",productRoutes)
+
+const cartRoutes=require("./routers/cartRoutes")
+app.use("/api/cart",cartRoutes)
+
 app.listen(5000,()=>console.log("server runns on port 5000"))

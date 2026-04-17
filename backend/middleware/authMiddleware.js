@@ -19,9 +19,10 @@ const protect=((req,res,next)=>{
 
 
 const authorize=(req,res,next)=>{
-    if(req.user.role!="admin"){
-        return res.status(401).json({message:"Unauthorized"})
+    if(req.user?.role!="admin"){
+        return res.status(403).json({message:"Unauthorized"})
     }
+    return next()
 }
 
 module.exports={protect,authorize}
